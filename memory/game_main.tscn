@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=3 uid="uid://ciwin7k61kdjg"]
+
+[ext_resource type="Script" uid="uid://csu5rnt1c40h3" path="res://game_main.gd" id="1_3ticj"]
+[ext_resource type="PackedScene" uid="uid://djvx0wef00mhy" path="res://card.tscn" id="1_8tpvh"]
+[ext_resource type="Texture2D" uid="uid://cm5twp8hic5rr" path="res://sprites/card_back.png" id="2_1gux0"]
+[ext_resource type="Texture2D" uid="uid://cknwhapfovri8" path="res://sprites/card_clubs_02.png" id="4_8tpvh"]
+[ext_resource type="Texture2D" uid="uid://dhagr0xs4r1um" path="res://sprites/card_diamonds_06.png" id="5_1gux0"]
+[ext_resource type="Texture2D" uid="uid://dagak1a7wt75x" path="res://sprites/card_hearts_05.png" id="6_qim32"]
+[ext_resource type="Texture2D" uid="uid://dt0017ekmv3pw" path="res://sprites/card_spades_A.png" id="7_ubpe6"]
+
+[node name="GameMain" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3ticj")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 149.0
+columns = 3
+
+[node name="Card" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("4_8tpvh")
+card_value = "clubs2"
+
+[node name="Card2" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("4_8tpvh")
+card_value = "clubs2"
+
+[node name="Card3" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("5_1gux0")
+card_value = "diamonds6"
+
+[node name="Card4" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("5_1gux0")
+card_value = "diamonds6"
+
+[node name="Card5" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("6_qim32")
+card_value = "hearts5"
+
+[node name="Card6" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("6_qim32")
+card_value = "hearts5"
+
+[node name="Card7" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("7_ubpe6")
+card_value = "spacesA"
+
+[node name="Card8" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("7_ubpe6")
+card_value = "spadesA"
+
+[node name="Card9" parent="GridContainer" instance=ExtResource("1_8tpvh")]
+layout_mode = 2
+texture = ExtResource("2_1gux0")
+card_front = ExtResource("7_ubpe6")
+card_value = "spadesA"
+
+[node name="FlipTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="card_selected" from="GridContainer/Card" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card2" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card3" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card4" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card5" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card6" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card7" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card8" to="." method="card_clicked"]
+[connection signal="card_selected" from="GridContainer/Card9" to="." method="card_clicked"]
